@@ -1,0 +1,545 @@
+/* Global variables (standardized across the site) */
+@font-face {
+  font-family: Louise;
+  src: url(font/Louise/fonts/webfonts/Louise-Regular.woff2) format("woff2"),
+       url(font/Louise/fonts/webfonts/Louise-Regular.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Roman;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Roman.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Roman.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Bold;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Bold.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Bold.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Italic;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Italic.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Italic.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Light;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Light.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Light.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Medium;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Medium.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Medium.woff) format("woff");
+}
+
+@font-face {
+  font-family: PaperMono-Regular;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Regular.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: PaperMono-ExtraLight;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-ExtraLight.woff2) format("woff2"),
+}
+
+@font-face {
+  font-family: PaperMono-Light;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Light.woff2) format("woff2"),
+}
+
+@font-face {
+  font-family: PaperMono-Bold;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Bold.woff2) format("woff2"),
+}
+
+:root {
+  --primary-color: #99ccff ;
+  --caption-color: #666;
+  --highlight-color: rgb(169, 212, 255);
+  --accent-color: #0A2443;
+  --bg-colour: #ffffff;
+  --text-colour: #111111;
+  --pane-bg: #ffffff;
+
+  --h-font-family: Compagnon-Italic, Serif;
+  --body-font-family: PaperMono-Light, monospace, times, sans-serif;
+  --caption-font-family: PaperMono-ExtraLight, monospace, times, sans-serif;
+
+  --primary-padding: 10px;
+  --secondary-padding: 5px;
+}
+
+html {
+  scrollbar-width: none; /* Options: auto | thin | none */
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+  --primary-color: #99ccff ;
+  --caption-color: #a0a0a0;
+  --highlight-color: #6692be;
+  --accent-color: #ffffff; /* just the opposite of the bg*/
+  --bg-colour: #0A2443;
+  --text-colour: #e0e0e0;
+  --pane-bg: #0A2443;
+}
+
+body {
+  font-family: var(--body-font-family);
+  /* margin: 0px; */
+  overflow: auto;
+  background-color: var(--bg-colour);
+  color: var(--text-colour);
+  /* padding-left: 2rem; */
+  margin: 0 2rem 0 2rem;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  transition: box-shadow 240ms ease;
+}
+
+nav{
+  /* padding: 20px 20px 30px 20px ; */
+  padding: 20px 20px 30px;
+  min-height: 66px;
+  transition: min-height 320ms ease, padding 320ms ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8em;
+}
+
+.nav-left {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+}
+
+.nav-modules { /* so that the modules are grouped tgt on the top right */
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+}
+
+.nav-title {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 320ms ease;
+  font-size: 1.3em;
+  font-family: var(--h-font-family);
+}
+
+header.is-compact nav {
+  min-height: 66px;
+  padding: 20px 0 30px 0;
+}
+
+header.is-compact .nav-title {
+  width: clamp(180px, 128vw, 294px);
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+header.is-compact h1 {
+  max-height: 0;
+  padding-top: 0;
+  margin-bottom: 0;
+  opacity:0;
+  transform: translateY(-24px);
+}
+
+/* Split screen layout */
+.split-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  height: 75dvh; /* Adjust the height of the split screen as needed -- 80% because 100% was causing issues with the header*/
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+  /* Left pane */
+  .document-pane {
+    overflow: auto;
+    padding: var(--secondary-padding);
+    min-width: 0;
+    padding-bottom: 8dvh;
+    background-color: var(--pane-bg);
+    min-height: 0;
+  }
+
+
+  .right-pane {
+    position: fixed;
+    top: 20dvh; /* below the compact nav; adjust to the position you want */
+    right: 2rem;
+    width: calc((100vw - 4rem) / 3);
+    height: 75dvh;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding-right: 10px;
+    align-self: start;
+    height: 100%;
+    max-height: 75dvh;
+  }
+
+/* headings */
+h1{
+  line-height: normal;
+  font-size: 4rem;
+  line-height: normal;
+  padding: 20px 0 0 var(--primary-padding);
+  margin: 0 0 20px;
+  opacity: 1;
+  transform: translateY(0);
+  /* check the timing of the transition later */
+  transition: max-height 500ms ease, padding 320ms ease, margin 320ms ease, opacity 10ms ease,
+  color 180ms ease, transform 500ms ease;
+  color: var(--primary-color);
+  font-family: var(--h-font-family);
+}
+
+h2{
+  padding-top: 0px;
+  font-size: 2em;
+  font-family: var(--h-font-family);
+}
+
+p{
+  font-size: 1em;
+  padding-bottom: var(--primary-padding);
+  padding-right: 10%;
+  color: var(--text-colour);
+}
+
+li{
+  font-family: var(--body-font-family);
+  font-size: 1em;
+  color: var(--text-colour);
+}
+
+pre {
+    white-space: pre-wrap;       
+    word-wrap: break-word;      
+    overflow-x: auto;          
+}
+
+a{
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+.current_page {
+  text-decoration: underline;
+}
+
+/* Dark Mode Toggle Button Styling */
+#dark-mode-toggle {
+    background: transparent;
+    color: var(--primary-color);
+    font-family: var(--body-font-family);
+    font-size: 0.8em;
+    cursor: pointer;
+    /* border-radius: 4px; */
+    /* border: 1px solid var(--primary-color); */
+    transition: background-color 0.2s, color 0.2s;
+    border: 1px solid var(--primary-color);
+    opacity:0.8;
+}
+
+#dark-mode-toggle:hover {
+    background-color: var(--primary-color);
+    color: var(--bg-colour);
+}
+
+
+/* class specific styles */
+.highlight-txt{
+  background-color: var(--highlight-color);
+}
+
+.module-project {
+  padding-left: var(--primary-padding);
+}
+
+.about {
+  padding: 0px 0px 0px var(--primary-padding);
+}
+
+.image_size{
+  width: 400px;
+  height: auto;
+}
+
+.image_size_big{
+  width: 800px;
+  height: auto;
+}
+
+/* .image_caption {
+  font-size: 0.9em;
+  font-family: var(--caption-font-family);
+  padding-left: var(--secondary-padding);
+} */
+
+.image_caption p {
+  padding-top: 0px;
+  font-size: 0.9em;
+  color: var(--caption-color);
+  font-family: var(--caption-font-family);
+}
+
+.right-pane .image_caption {
+  padding-right: var(--secondary-padding);
+  text-align: center;
+}
+
+.right-pane-image {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  /* width: 100%; */
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 30px 0px 0px 20px;
+}
+
+.module_video {
+  padding: var(--secondary-padding);
+  max-width: 95%;
+  height: auto;
+}
+
+code {
+  color: var(--caption-color);
+}
+
+@media (min-width: 768px) {
+  p{
+    max-width: 800px;
+  }
+
+  li{
+    max-width: 700px;
+  }
+
+  .image_size_big {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    height: auto;
+    display: block;
+    overflow: auto;
+  }
+
+  .split-screen {
+    display: block;
+    height: auto;
+    overflow: visible; 
+  }
+
+  .document-pane {
+    padding: 0px;
+    overflow: visible;
+  }
+
+  /* Hide right pane for mobile view */
+  .right-pane {
+    display: none;
+  }
+
+  /* header {
+    position: sticky;
+    top: 0;
+  } */
+
+  h1{
+    font-size: clamp(30px, 8vw, 48px);
+  }
+
+  .nav-title {
+    position: absolute;
+    left: 50%;
+    text-align: center;
+    transform: translateX(-50%, 12px);
+  }
+
+  header.is-compact .nav-title {
+    width: min(52vw, 294px);
+    transform: translateX(-50%, 0); 
+  }
+
+  p { 
+    font-size: 1em; /* fix the mobile font size that was bothering me for being too big */
+  }
+
+  nav {
+    font-size: 0.8em;
+  }
+
+  button {
+    font-size: 0.8em;
+  }
+}
+
+  @media (max-width: 440px){
+  .module_video {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .image_size {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .image_size_big {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .nav-modules {
+    display: none;
+  }
+}
+
+
+/* Slideshow container formatting 
+based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
+* {
+  box-sizing: border-box;
+}
+
+/* Position the image container (needed to position the left and right arrows) */
+.slide-container {
+  position: relative;
+  margin-bottom: 10dvh;
+}
+
+.slide-stage {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto;
+}
+
+/* Hide the images by default */
+.slide {
+  display: none;
+  grid-area: 1 / 1;
+}
+
+.slide-image {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* Add a pointer when hovering over the thumbnail images */
+.cursor {
+  cursor: pointer;
+}
+
+/* I think it's cuter without the opacity effect */
+/* .demo {
+  opacity: 0.6;
+  transition: opacity 180ms ease;
+}
+
+.demo:hover, .demo.active {
+  opacity: 1;
+} */
+
+.column {
+  float: left;
+  width: 20%;
+  padding: 0px;
+}
+
+/* Next & previous buttons */
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 15px;
+  margin: 0;
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.prev {
+  left: 8px;
+}
+
+.next {
+  right: 8px;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover,
+.next:hover {
+  color: var(--primary-color);
+}
+
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.row {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* five columns side by side */
+.column {
+  float: left;
+  width: 20%;
+  padding: 0px;
+}
+/* Slideshow container formatting END */
