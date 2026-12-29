@@ -1,4 +1,4 @@
-/* Global variables (standardized across the site) */
+/* Font faces */
 @font-face {
   font-family: Louise;
   src: url(font/Louise/fonts/webfonts/Louise-Regular.woff2) format("woff2"),
@@ -55,14 +55,18 @@
   src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Bold.woff2) format("woff2"),
 }
 
+/* Theme tokens */
 :root {
-  --primary-color: #99ccff ;
+  --primary-color: #0d4e87 ;
   --caption-color: #666;
   --highlight-color: rgb(169, 212, 255);
   --accent-color: #0A2443;
   --bg-colour: #ffffff;
   --text-colour: #111111;
   --pane-bg: #ffffff;
+  --engineering-colour: #cf0150;
+  --photography-colour: #00452A;
+  --architecture-colour: #c1010b;
 
   --h-font-family: Compagnon-Italic, Serif;
   --body-font-family: PaperMono-Light, monospace, times, sans-serif;
@@ -70,21 +74,27 @@
 
   --primary-padding: 10px;
   --secondary-padding: 5px;
+
 }
 
+/* Base styles */
 html {
   scrollbar-width: none; /* Options: auto | thin | none */
 }
 
-/* Dark Mode Overrides */
+/* Dark mode */
 [data-theme="dark"] {
-  --primary-color: #99ccff ;
+  --primary-color: #94c6f2 ;
   --caption-color: #a0a0a0;
   --highlight-color: #6692be;
   --accent-color: #ffffff; /* just the opposite of the bg*/
-  --bg-colour: #0A2443;
+  --bg-colour: #0B1120;
   --text-colour: #e0e0e0;
-  --pane-bg: #0A2443;
+  --pane-bg: #0B1120;
+
+  --engineering-colour: rgb(251, 131, 191); 
+  --photography-colour: #58a886;
+  --architecture-colour: #FF756B;
 }
 
 body {
@@ -100,6 +110,7 @@ body {
   flex-direction: column;
 }
 
+/* Header and navigation */
 header {
   position: relative;
   z-index: 10;
@@ -107,7 +118,7 @@ header {
   transition: box-shadow 240ms ease;
 }
 
-nav{
+nav {
   /* padding: 20px 20px 30px 20px ; */
   padding: 20px 20px 30px;
   min-height: 66px;
@@ -124,7 +135,7 @@ nav{
   align-items: baseline;
 }
 
-.nav-modules { /* so that the modules are grouped tgt on the top right */
+.nav-modules {
   display: flex;
   gap: 20px;
   align-items: baseline;
@@ -166,7 +177,8 @@ header.is-compact h1 {
   transform: translateY(-24px);
 }
 
-/* Split screen layout */
+
+/* Split-screen layout */
 .split-screen {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -177,36 +189,35 @@ header.is-compact h1 {
   height: auto;
 }
 
-  /* Left pane */
-  .document-pane {
-    overflow: auto;
-    padding: var(--secondary-padding);
-    min-width: 0;
-    padding-bottom: 8dvh;
-    background-color: var(--pane-bg);
-    min-height: 0;
-  }
+/* Left pane */
+.document-pane {
+  overflow: auto;
+  padding: var(--secondary-padding);
+  min-width: 0;
+  padding-bottom: 8dvh;
+  background-color: var(--pane-bg);
+  min-height: 0;
+}
 
+.right-pane {
+  position: fixed;
+  top: 20dvh; /* below the compact nav; adjust to the position you want */
+  right: 2rem;
+  width: calc((100vw - 4rem) / 3);
+  height: 75dvh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-right: 10px;
+  align-self: start;
+  height: 100%;
+  max-height: 75dvh;
+}
 
-  .right-pane {
-    position: fixed;
-    top: 20dvh; /* below the compact nav; adjust to the position you want */
-    right: 2rem;
-    width: calc((100vw - 4rem) / 3);
-    height: 75dvh;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-    padding-right: 10px;
-    align-self: start;
-    height: 100%;
-    max-height: 75dvh;
-  }
-
-/* headings */
-h1{
+/* Typography */
+h1 {
   line-height: normal;
   font-size: 3rem;
   line-height: normal;
@@ -221,32 +232,33 @@ h1{
   font-family: var(--h-font-family);
 }
 
-h2{
+h2 {
   padding-top: 0px;
   font-size: 2em;
   font-family: var(--h-font-family);
 }
 
-p{
+p {
   font-size: 0.875rem;
   padding-bottom: var(--primary-padding);
   padding-right: 10%;
   color: var(--text-colour);
 }
 
-li{
+li {
   font-family: var(--body-font-family);
   font-size: 1em;
-  color: var(--text-colour);
+  color: var(--primary-color);
 }
 
 pre {
-    white-space: pre-wrap;       
-    word-wrap: break-word;      
-    overflow-x: auto;          
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
 }
 
-a{
+/* Links and controls */
+a {
   color: var(--primary-color);
   text-decoration: none;
   font-size: 0.8rem;
@@ -256,33 +268,40 @@ a:hover {
   text-decoration: underline;
 }
 
+ul.no-bullet {
+  list-style-type: none;
+  padding-left: 0;
+  margin-left: 0;
+}
 
 .current_page {
   text-decoration: underline;
 }
 
-/* Dark Mode Toggle Button Styling */
 #dark-mode-toggle {
-    background: transparent;
-    color: var(--primary-color);
-    font-family: var(--body-font-family);
-    font-size: 0.8em;
-    cursor: pointer;
-    /* border-radius: 4px; */
-    /* border: 1px solid var(--primary-color); */
-    transition: background-color 0.2s, color 0.2s;
-    border: 1px solid var(--primary-color);
-    opacity:0.8;
+  background: transparent;
+  color: var(--primary-color);
+  font-family: var(--body-font-family);
+  font-size: 0.8em;
+  cursor: pointer;
+  /* border-radius: 4px; */
+  /* border: 1px solid var(--primary-color); */
+  transition: background-color 0.2s, color 0.2s;
+  border: 1px solid var(--primary-color);
+  opacity:0.8;
 }
 
 #dark-mode-toggle:hover {
-    background-color: var(--primary-color);
-    color: var(--bg-colour);
+  background-color: var(--primary-color);
+  color: var(--bg-colour);
 }
 
+.about-page h1 {
+  color: var(--primary-color);
+}
 
-/* class specific styles */
-.highlight-txt{
+/* Shared content */
+.highlight-txt {
   background-color: var(--highlight-color);
 }
 
@@ -294,12 +313,12 @@ main {
   padding: 0px 0px 0px var(--primary-padding);
 }
 
-.image_size{
+.image_size {
   width: 400px;
   height: auto;
 }
 
-.image_size_big{
+.image_size_big {
   width: 800px;
   height: auto;
 }
@@ -338,13 +357,13 @@ code {
   color: var(--caption-color);
 }
 
-/* Style for half-layout sections (two-column layout) */ 
+/* Two-column content layout */
 .half-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: 3rem var(--primary-padding);
+  padding: 3rem 0 0 0;
 }
 
 .half-left {
@@ -362,6 +381,12 @@ code {
   padding-right: 0;
 }
 
+.interest-pages {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
 .half-right {
   min-width: 0;
 }
@@ -372,12 +397,13 @@ code {
   height: auto;
 }
 
+/* Responsive layout */
 @media (min-width: 768px) {
-  p{
+  p {
     max-width: 800px;
   }
 
-  li{
+  li {
     max-width: 700px;
   }
 
@@ -406,7 +432,7 @@ code {
   .split-screen {
     display: block;
     height: auto;
-    overflow: visible; 
+    overflow: visible;
   }
 
   .document-pane {
@@ -424,7 +450,7 @@ code {
     top: 0;
   } */
 
-  h1{
+  h1 {
     font-size: clamp(30px, 8vw, 48px);
     padding: 0;
   }
@@ -438,7 +464,7 @@ code {
 
   header.is-compact .nav-title {
     width: min(52vw, 294px);
-    transform: translateX(-50%, 0); 
+    transform: translateX(-50%, 0);
   }
 
   p { 
@@ -459,7 +485,7 @@ code {
   }
 }
 
-  @media (max-width: 440px){
+@media (max-width: 440px) {
   .module_video {
     max-width: 100%;
     height: auto;
@@ -481,13 +507,11 @@ code {
 }
 
 
-/* Slideshow container formatting 
-based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
+/* Slideshow */
 * {
   box-sizing: border-box;
 }
 
-/* Position the image container (needed to position the left and right arrows) */
 .slide-container {
   position: relative;
   margin-bottom: 10dvh;
@@ -501,7 +525,6 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   margin: 20px auto;
 }
 
-/* Hide the images by default */
 .slide {
   display: none;
   grid-area: 1 / 1;
@@ -516,12 +539,11 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   margin: 0;
 }
 
-/* Add a pointer when hovering over the thumbnail images */
 .cursor {
   cursor: pointer;
 }
 
-/* I think it's cuter without the opacity effect */
+/* Thumbnail hover treatment */
 /* .demo {
   opacity: 0.6;
   transition: opacity 180ms ease;
@@ -537,7 +559,7 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   padding: 0px;
 }
 
-/* Next & previous buttons */
+/* Previous and next controls */
 .prev,
 .next {
   cursor: pointer;
@@ -564,7 +586,7 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   border-radius: 3px 0 0 3px;
 }
 
-/* On hover, add a black background color with a little bit see-through */
+/* Control hover state */
 .prev:hover,
 .next:hover {
   color: var(--primary-color);
@@ -581,10 +603,66 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   margin: 0 auto;
 }
 
-/* five columns side by side */
+/* Thumbnail columns */
 .column {
   float: left;
   width: 20%;
   padding: 0px;
 }
-/* Slideshow container formatting END */
+
+/* Page accent colors */
+body.homepage {
+  --primary-color: #000000;
+}
+
+body.about-page {
+  --primary-color: #0d4e87;
+}
+
+body.engineering-page {
+  --primary-color: #cf0150;
+}
+
+body.photography-page {
+  --primary-color: #00452A;
+  --bg-colour: #e0dede;
+}
+
+body.architecture-page {
+  --primary-color: #c1010b;
+}
+
+/* Optional dark-mode variants */
+[data-theme="dark"] body.about-page {
+  --primary-color: #94c6f2;
+}
+
+[data-theme="dark"] body.homepage {
+  --primary-color: #ffffff;
+}
+
+[data-theme="dark"] body.engineering-page {
+  --primary-color: rgb(251, 131, 191);
+  --bg-colour: #121212;
+}
+
+[data-theme="dark"] body.photography-page {
+  --primary-color: #58a886;
+  --bg-colour: #000d08;
+}
+
+[data-theme="dark"] body.architecture-page {
+  --primary-color: #FF756B;
+  --bg-colour: #121212;
+}
+
+.engineering-text {
+  color: var(--engineering-colour);
+}
+.photography-text {
+  color: var(--photography-colour);
+}
+
+.architecture-text {
+  color: var(--architecture-colour);
+}
