@@ -208,7 +208,7 @@ header.is-compact h1 {
 /* headings */
 h1{
   line-height: normal;
-  font-size: 4rem;
+  font-size: 3rem;
   line-height: normal;
   padding: 20px 0 0 var(--primary-padding);
   margin: 0 0 20px;
@@ -228,7 +228,7 @@ h2{
 }
 
 p{
-  font-size: 1em;
+  font-size: 0.875rem;
   padding-bottom: var(--primary-padding);
   padding-right: 10%;
   color: var(--text-colour);
@@ -249,6 +249,7 @@ pre {
 a{
   color: var(--primary-color);
   text-decoration: none;
+  font-size: 0.8rem;
 }
 
 a:hover {
@@ -289,7 +290,7 @@ a:hover {
   padding-left: var(--primary-padding);
 }
 
-.about {
+main {
   padding: 0px 0px 0px var(--primary-padding);
 }
 
@@ -302,12 +303,6 @@ a:hover {
   width: 800px;
   height: auto;
 }
-
-/* .image_caption {
-  font-size: 0.9em;
-  font-family: var(--caption-font-family);
-  padding-left: var(--secondary-padding);
-} */
 
 .image_caption p {
   padding-top: 0px;
@@ -343,6 +338,40 @@ code {
   color: var(--caption-color);
 }
 
+/* Style for half-layout sections (two-column layout) */ 
+.half-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: 3rem var(--primary-padding);
+}
+
+.half-left {
+  min-width: 0;
+}
+
+.half-left h2 {
+  margin: 0 0 0.35em;
+  font-size: clamp(1.6rem, 2vw, 2rem);
+}
+
+.half-left p {
+  max-width: none;
+  margin-top: 0;
+  padding-right: 0;
+}
+
+.half-right {
+  min-width: 0;
+}
+
+.half-right img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (min-width: 768px) {
   p{
     max-width: 800px;
@@ -362,6 +391,16 @@ code {
     height: auto;
     display: block;
     overflow: auto;
+  }
+
+  .half-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .half-right {
+    margin-top: 1rem;
   }
 
   .split-screen {
@@ -387,6 +426,7 @@ code {
 
   h1{
     font-size: clamp(30px, 8vw, 48px);
+    padding: 0;
   }
 
   .nav-title {
@@ -402,11 +442,16 @@ code {
   }
 
   p { 
-    font-size: 1em; /* fix the mobile font size that was bothering me for being too big */
+    font-size: 0.7rem; /* fix the mobile font size that was bothering me for being too big */
+  }
+
+  a {
+    font-size: 0.675em;
   }
 
   nav {
     font-size: 0.8em;
+    padding: 30px 0 20px 0;
   }
 
   button {
