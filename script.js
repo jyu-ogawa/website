@@ -23,6 +23,23 @@ function updateButtonText(theme) {
     toggleButton.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
 }
 
+const photoFilterButtons = document.querySelectorAll("[data-photo-filter]");
+const galleryPhotos = document.querySelectorAll(".photography-gallery img");
+
+photoFilterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const filter = button.dataset.photoFilter;
+
+        galleryPhotos.forEach((photo) => {
+            photo.hidden = filter === "concerts" && photo.dataset.photoCategory !== "concerts";
+        });
+
+        photoFilterButtons.forEach((filterButton) => {
+            filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+    });
+});
+
 
 // slideshow gallery mod4
 
@@ -61,22 +78,26 @@ function showSlides(n) {
 
 const header = document.querySelector("header");
 const documentPane = document.querySelector(".document-pane");
+const navTitle = document.querySelector(".nav-title");
 
-function updateHeader(scrollPosition) {
+if (header && documentPane) {
+    function updateHeader(scrollPosition) {
+        if (scrollPosition <= 12) {
+            header.classList.remove("is-compact");
+        } else {
+            header.classList.add("is-compact");
+        }
+    }
 
-    if (scrollPosition <= 12) {
-        header.classList.remove("is-compact");
-    } else {
-        header.classList.add("is-compact");
-    } 
+    documentPane.addEventListener("scroll", () => updateHeader(documentPane.scrollTop), { passive: true });
+    window.addEventListener("scroll", () => updateHeader(window.scrollY), { passive: true });
+
+    if (navTitle) {
+        navTitle.addEventListener("click", (event) => {
+            event.preventDefault();
+            documentPane.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            header.classList.remove("is-compact");
+        });
+    }
 }
-
-documentPane.addEventListener("scroll", () => updateHeader(documentPane.scrollTop), { passive: true });
-window.addEventListener("scroll", () => updateHeader(window.scrollY), { passive: true });
-
-document.querySelector(".nav-title").addEventListener("click", (event) => {
-    event.preventDefault();
-    documentPane.scrollTo({ top: 0, behavior: "smooth" });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    header.classList.remove("is-compact");
-});
