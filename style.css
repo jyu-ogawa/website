@@ -686,7 +686,7 @@ body.engineering-page {
 
 body.photography-page {
   --primary-color: var(--photography-colour);
-  --bg-colour: #e0dede;
+  /* --bg-colour: #f3f3f3; */
 }
 
 body.architecture-page {
