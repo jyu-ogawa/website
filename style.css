@@ -616,7 +616,8 @@ body.homepage {
 }
 
 body.about-page {
-  --primary-color: #0d4e87;
+  /* --primary-color: #0d4e87; */
+  --primary-color: #000000;
 }
 
 body.engineering-page {
@@ -634,7 +635,8 @@ body.architecture-page {
 
 /* Optional dark-mode variants */
 [data-theme="dark"] body.about-page {
-  --primary-color: #94c6f2;
+  /* --primary-color: #94c6f2; */
+    --primary-color: #ffffff;
 }
 
 [data-theme="dark"] body.homepage {
