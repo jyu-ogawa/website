@@ -31,7 +31,10 @@ photoFilterButtons.forEach((button) => {
         const filter = button.dataset.photoFilter;
 
         galleryPhotos.forEach((photo) => {
-            photo.hidden = filter === "concerts" && photo.dataset.photoCategory !== "concerts";
+            const isConcert = photo.dataset.photoCategory === "concerts";
+            photo.hidden = filter === "concerts"
+                ? !isConcert
+                : filter === "travel" && isConcert;
         });
 
         photoFilterButtons.forEach((filterButton) => {
