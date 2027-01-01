@@ -130,6 +130,11 @@ nav {
   margin-top:1rem;
 }
 
+.homepage nav {
+  min-height: 33px;
+  padding-bottom: 0px;
+}
+
 .nav-left {
   display: flex;
   gap: 20px;
